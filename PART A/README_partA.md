@@ -27,7 +27,9 @@ viii) [x[“id"] for x in h.queue_order()]
 ix) h.insert(c(5,2)); h.insert(c(6,1))
 
 
-## Screenshots
+
+## Screenshots (Its just the output of the testing I did that simply show its functionality.. so its a bit ugly)
+
 
 
 ![part 1](screenshots/part1.png)
