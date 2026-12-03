@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Weeknd in Goyang | Virtual Waiting Room</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Top bar ===== -->
+  <header class="topbar">
+    <div class="brand">tix<span>queue</span></div>
+    <nav class="nav" aria-label="Main">
+      <a href="#">Concerts</a>
+      <a href="#">Sports</a>
+      <a href="#">Arts &amp; Theatre</a>
+    </nav>
+    <div class="live-pill"><span class="dot"></span> Sale live</div>
+  </header>
+
+  <!-- ===== Event hero ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">After Hours Til Dawn Tour &middot; Hyundai Card Super Concert 28</p>
+      <h1>THE WEEKND</h1>
+      <p class="hero-meta">Wed 7 &amp; Thu 8 Oct 2026 &middot; 7:45 PM &middot; Goyang Stadium, Goyang Sports Complex</p>
+      <p class="hero-note">General sale opens 21 May, 12:00 PM KST. High demand: you'll be placed in a virtual waiting room. Verified XO Fan Club members get priority access.</p>
+    </div>
+  </section>
+
+  <main class="layout">
+
+    <!-- ===== Join form ===== -->
+    <section class="card join" aria-labelledby="joinTitle">
+      <h2 id="joinTitle">Join the Queue</h2>
+      <form id="joinForm" novalidate>
+        <label class="field">Full name
+          <input id="name" type="text" autocomplete="off" required placeholder="e.g. Siti Aisyah">
+        </label>
+        <label class="field">Customer ID
+          <input id="custId" type="text" autocomplete="off" required>
+        </label>
+
+        <fieldset class="seg">
+          <legend>Ticket type</legend>
+          <label><input type="radio" name="category" value="regular" checked><span>Regular</span></label>
+          <label><input type="radio" name="category" value="fan"><span>Fan Club</span></label>
+        </fieldset>
+
+        <label class="field" id="memberWrap" hidden>Fan Club membership ID
+          <input id="memberId" type="text" autocomplete="off" placeholder="e.g. XO1001">
+        </label>
+
+        <button type="submit" class="btn primary block">Join Waiting Room</button>
+        <div id="verifyMsg" class="verify" role="status" aria-live="polite"></div>
+      </form>
+
+      <div class="quick">
+        <button id="addRandom" class="btn ghost" type="button">+ Random customer</button>
+        <button id="loadDemo" class="btn ghost" type="button">Load aging demo</button>
+      </div>
+
+      <details class="hint">
+        <summary>Test membership IDs</summary>
+        <ul id="memberList"></ul>
+      </details>
+    </section>
+
+    <!-- ===== Waiting room ===== -->
+    <section class="card room" aria-labelledby="roomTitle">
+      <div class="card-head">
+        <h2 id="roomTitle">Virtual Waiting Room</h2>
+        <span class="tag">Max-Heap priority queue</span>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span id="statQueue">0</span><small>In queue</small></div>
+        <div class="stat fan"><span id="statFan">0</span><small>Fan Club</small></div>
+        <div class="stat"><span id="statReg">0</span><small>Regular</small></div>
+        <div class="stat"><span id="statServed">0</span><small>Served</small></div>
+      </div>
+
+      <div class="now-serving" id="nowServing">
+        <p class="ns-label">Now serving</p>
+        <p class="ns-name">Nobody yet</p>
+        <p class="ns-sub">Press "Serve next" to let the top customer buy tickets.</p>
+      </div>
+
+      <div class="controls">
+        <button id="serveBtn" class="btn primary" type="button">Serve next</button>
+        <button id="peekBtn" class="btn" type="button">Peek</button>
+        <label class="toggle"><input type="checkbox" id="agingToggle" checked> Priority aging</label>
+        <label class="toggle"><input type="checkbox" id="autoServe"> Auto-serve</label>
+      </div>
+
+      <ol class="queue" id="queueList" aria-label="Queue order"></ol>
+    </section>
+
+    <!-- ===== Heap visualisation ===== -->
+    <section class="card heapviz" aria-labelledby="heapTitle">
+      <div class="card-head">
+        <h2 id="heapTitle">Heap View</h2>
+        <label class="speed">Animation speed
+          <input type="range" id="speed" min="150" max="1200" step="50" value="550">
+        </label>
+      </div>
+      <p class="op-caption" id="opCaption">Each node shows its effective priority. Swaps are highlighted step by step.</p>
+      <div class="tree-wrap"><svg id="tree" role="img" aria-label="Binary max-heap tree"></svg></div>
+      <h3 class="sub">Array representation</h3>
+      <div class="array" id="arrayView"></div>
+      <div class="legend">
+        <span><i class="sw fan"></i> Fan Club (base 2)</span>
+        <span><i class="sw reg"></i> Regular (base 1)</span>
+        <span><i class="sw hi"></i> Being compared / swapped</span>
+      </div>
+    </section>
+
+    <!-- ===== Log ===== -->
+    <section class="card log" aria-labelledby="logTitle">
+      <h2 id="logTitle">Activity Log</h2>
+      <ul id="log" aria-live="polite"></ul>
+    </section>
+
+  </main>
+
+  <footer class="foot">Algorithms and Lab 009954-008 &middot; Team project demo &middot; Simulation for a class project. Not affiliated with The Weeknd, Hyundai Card or any ticketing site.</footer>
+
+  <!-- Swap mock-logic.js for your teammates' real files later (same function names). -->
+  <script src="mock-logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
