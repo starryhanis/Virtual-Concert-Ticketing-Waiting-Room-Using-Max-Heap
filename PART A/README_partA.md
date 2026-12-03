@@ -1,7 +1,7 @@
 The main file is only the max_heap.py file. The others (in the testing folder) are what I used to test if the heap I did is correct and do what it’s supposed to do. So u guys can refer to the max_heap.py file to continue your part. 
 
 At the top of the max_heap.py file, I put some notes, as well as the functions in that file and what each function does.
-
+ 
 In case u guys wanna see the testing heres the step on how to do it>>
 1. Download the testing folder and all its content, download max_heap.py and move it into the testing folder (they need to be in the same folder to work)
 2. Open terminal, run “python -m unittest -v”      (you should see "OK" for all)
