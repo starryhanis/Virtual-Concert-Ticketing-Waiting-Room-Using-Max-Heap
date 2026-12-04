@@ -12,14 +12,14 @@
 // Same data as members.json. Embedded because fetch() does not work when
 // index.html is opened straight from the folder (file://).
 const MEMBERSHIP_RECORDS = [
-  { membershipId: "XO1001", status: "valid" },
-  { membershipId: "XO1002", status: "valid" },
-  { membershipId: "XO1003", status: "expired" },
-  { membershipId: "XO1004", status: "valid" },
-  { membershipId: "XO1005", status: "expired" },
-  { membershipId: "XO1006", status: "valid" },
-  { membershipId: "XO1007", status: "valid" },
-  { membershipId: "XO1008", status: "expired" }
+  { membershipId: "XO1001", holder: "Aisyah",   status: "valid" },
+  { membershipId: "XO1002", holder: "Hanis",    status: "valid" },
+  { membershipId: "XO1003", holder: "Daniel",   status: "expired" },
+  { membershipId: "XO1004", holder: "Sarvinoz", status: "valid" },
+  { membershipId: "XO1005", holder: "Farah",    status: "expired" },
+  { membershipId: "XO1006", holder: "Aniq",     status: "valid" },
+  { membershipId: "XO1007", holder: "Minji",    status: "valid" },
+  { membershipId: "XO1008", holder: "Hyunwoo",  status: "expired" }
 ].map((r) => ({ ...r, valid: r.status === "valid" })); // app.js reads r.valid
 
 function normalizeId(id) {
