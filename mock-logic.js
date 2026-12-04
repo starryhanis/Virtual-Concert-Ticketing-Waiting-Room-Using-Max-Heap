@@ -78,7 +78,7 @@ function registerCustomer(name, id, category, membershipId) {
 }
 
 /* ---------- Member C: Priority Aging ---------- */
-const AGING_RATE = 0.1; // +0.1 priority per second waited
+const AGING_RATE = 0.02; // +0.02 priority per second waited
 
 function applyAging(customers, now) {
   for (const c of customers) {

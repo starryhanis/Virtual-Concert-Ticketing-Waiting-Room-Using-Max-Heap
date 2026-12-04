@@ -164,8 +164,8 @@ async function loadDemo() {
   if (animating) return;
   const now = Date.now();
   const people = [
-    ["Ben", "regular", null, 15],   // waited 15s → 1 + 1.5 = 2.5
-    ["Chloe", "regular", null, 6],  // waited 6s  → 1.6
+    ["Ben", "regular", null, 60],   // waited 60s → 1 + 60 × 0.02 = 2.2
+    ["Chloe", "regular", null, 20], // waited 20s → 1.4
     ["Dara", "fan", "XO1001", 0],   // new fan    → 2.0
     ["Eunbi", "fan", "XO1002", 0],  // new fan    → 2.0
     ["Faiz", "regular", null, 0]    // new        → 1.0
@@ -180,8 +180,8 @@ async function loadDemo() {
   applyAging(heap.toArray(), now);
   heap.rebuild();
   renderAll();
-  setCaption("Aging demo loaded: Ben (Regular) has waited 15s, so 1 + 15 × 0.1 = 2.5, which beats the new Fan Club members at 2.0.");
-  log("Loaded aging demo: <b>Ben</b> (Regular, 15s wait) outranks new Fan Club members.", "aging");
+  setCaption("Aging demo loaded: Ben (Regular) has waited 60s, so 1 + 60 × 0.02 = 2.2, which beats the new Fan Club members at 2.0.");
+  log("Loaded aging demo: <b>Ben</b> (Regular, 60s wait) outranks new Fan Club members.", "aging");
 }
 
 /* ---------- rendering ---------- */
