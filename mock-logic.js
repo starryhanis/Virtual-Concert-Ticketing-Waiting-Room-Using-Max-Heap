@@ -9,33 +9,57 @@
    ===================================================================== */
 
 /* ---------- Member B: membership data + Linear Search ---------- */
-// Embedded instead of fetch('members.json') so it also works when opened as file://
+// Same data as members.json. Embedded because fetch() does not work when
+// index.html is opened straight from the folder (file://).
 const MEMBERSHIP_RECORDS = [
-  { membershipId: "XO1001", valid: true },
-  { membershipId: "XO1002", valid: true },
-  { membershipId: "XO1003", valid: false }, // expired
-  { membershipId: "XO1004", valid: true },
-  { membershipId: "XO1005", valid: false }, // expired
-  { membershipId: "XO1006", valid: true }
-];
+  { membershipId: "XO1001", status: "valid" },
+  { membershipId: "XO1002", status: "valid" },
+  { membershipId: "XO1003", status: "expired" },
+  { membershipId: "XO1004", status: "valid" },
+  { membershipId: "XO1005", status: "expired" },
+  { membershipId: "XO1006", status: "valid" },
+  { membershipId: "XO1007", status: "valid" },
+  { membershipId: "XO1008", status: "expired" }
+].map((r) => ({ ...r, valid: r.status === "valid" })); // app.js reads r.valid
 
-function verifyMembership(membershipId) {
-  for (let i = 0; i < MEMBERSHIP_RECORDS.length; i++) {
-    if (MEMBERSHIP_RECORDS[i].membershipId === membershipId) {
-      return { found: true, valid: MEMBERSHIP_RECORDS[i].valid, comparisons: i + 1 };
-    }
-  }
-  return { found: false, valid: false, comparisons: MEMBERSHIP_RECORDS.length };
+function normalizeId(id) {
+  return (id || "").trim().toUpperCase(); // " xo1001 " -> "XO1001"
 }
 
-let _arrivalCounter = 0;
+// Linear Search: check records one by one from the start. O(n)
+function verifyMembership(membershipId) {
+  const target = normalizeId(membershipId);
+  let comparisons = 0;
+  for (let i = 0; i < MEMBERSHIP_RECORDS.length; i++) {
+    comparisons++;
+    if (MEMBERSHIP_RECORDS[i].membershipId === target) {
+      const status = MEMBERSHIP_RECORDS[i].status;
+      return { found: true, valid: status === "valid", status, comparisons, index: i };
+    }
+  }
+  return { found: false, valid: false, status: "not_found", comparisons, index: -1 };
+}
 
+let _arrivalCounter = 0; // auto arrival order: 1, 2, 3, ...
+
+// Returns { customer, verification }. verification is null for regular customers.
+// Invalid / expired / missing membership ID -> joins as regular (priority 1).
 function registerCustomer(name, id, category, membershipId) {
+  name = (name || "").trim();
+  id = (id || "").trim();
+  category = (category || "").trim().toLowerCase();
+  if (!id) throw new Error("Customer ID is required.");
+  if (!name) throw new Error("Name is required.");
+  if (category !== "fan" && category !== "regular") throw new Error("Category must be 'fan' or 'regular'.");
+
+  const mid = normalizeId(membershipId);
   let verification = null;
   let finalCategory = "regular";
 
   if (category === "fan") {
-    verification = verifyMembership(membershipId);
+    verification = mid
+      ? verifyMembership(mid)
+      : { found: false, valid: false, status: "missing", comparisons: 0, index: -1 };
     if (verification.valid) finalCategory = "fan";
   }
 
@@ -44,9 +68,9 @@ function registerCustomer(name, id, category, membershipId) {
     id,
     name,
     category: finalCategory,
-    membershipId: finalCategory === "fan" ? membershipId : null,
+    membershipId: finalCategory === "fan" ? mid : null,
     priority,                         // base priority (2 = fan, 1 = regular)
-    effPriority: priority,            // priority after aging
+    effPriority: priority,            // priority after aging (Member C updates this)
     arrivalOrder: ++_arrivalCounter,  // assigned automatically
     joinedAt: Date.now()
   };
