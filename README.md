@@ -38,10 +38,10 @@ Then open **http://localhost:8000** in a browser. Press `Ctrl + C` in the termin
 ## Team
 | Part | Responsibility | Files | Member |
 |---|---|---|---|
-| A | Max-Heap core (insert, extractMax, peek, rebuild, comparator) | `max_heap.py` | _(name)_ |
-| B | Membership records, Linear Search, registration | `members.json`, `membership.py` | _(name)_ |
-| C | Priority aging, queue management, integration | `priority_aging.py`, `server.py` | _(name)_ |
-| D | Web interface and heap visualization | `index.html`, `style.css`, `client.js` | _(name)_ |
+| A | Max-Heap core (insert, extractMax, peek, rebuild, comparator) | `max_heap.py` | _Siti Aisyah Binti Rajim (25013517)_ |
+| B | Membership records, Linear Search, registration | `members.json`, `membership.py` | _Wan Muhamad Aniq Azfar Bin Zakaria (25013512)_ |
+| C | Priority aging, queue management, integration | `priority_aging.py`, `server.py` | _Toshbekova Sarvinoz Nizomjon Kizi (23013069)_ |
+| D | Web interface and heap visualization | `index.html`, `style.css`, `client.js` | _Nur Hanisah Binti Maulizan (25013463)_ |
 
 ## Project structure
 ```
