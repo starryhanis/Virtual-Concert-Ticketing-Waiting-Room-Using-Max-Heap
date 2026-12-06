@@ -38,10 +38,10 @@ Then open **http://localhost:8000** in a browser. Press `Ctrl + C` in the termin
 ## Team
 | Part | Responsibility | Files | Member |
 |---|---|---|---|
-| A | Max-Heap core (insert, extractMax, peek, rebuild, comparator) | `max_heap.py` | _Siti Aisyah Binti Rajim (25013517)_ |
-| B | Membership records, Linear Search, registration | `members.json`, `membership.py` | _Wan Muhamad Aniq Azfar Bin Zakaria (25013512)_ |
-| C | Priority aging, queue management, integration | `priority_aging.py`, `server.py` | _Toshbekova Sarvinoz Nizomjon Kizi (23013069)_ |
-| D | Web interface and heap visualization | `index.html`, `style.css`, `client.js` | _Nur Hanisah Binti Maulizan (25013463)_ |
+| A | Max-Heap core (insert, extractMax, peek, rebuild, comparator) | `max_heap.py` | _(name)_ |
+| B | Membership records, Linear Search, registration | `members.json`, `membership.py` | _(name)_ |
+| C | Priority aging, queue management, integration | `priority_aging.py`, `server.py` | _(name)_ |
+| D | Web interface and heap visualization | `index.html`, `style.css`, `client.js` | _(name)_ |
 
 ## Project structure
 ```
@@ -50,10 +50,8 @@ max_heap.py          Part A: array-based binary Max-Heap
 membership.py        Part B: Linear Search + registration
 members.json         Part B: membership records (ID + valid/expired)
 priority_aging.py    Part C: aging rule
-index.html, style.css, client.js   Part D: web UI
-tests/               unit tests + benchmark (run from the project folder)
-PART A/              Part A's own notes, demo and screenshots
-OTHERS/              old JavaScript prototype (not used by the final app)
+index.html, style.css, client.js   Part D: web UI (served by server.py)
+tests/               unit tests + timing benchmark
 ```
 
 ---
@@ -124,8 +122,8 @@ Sample output:
 
 ---
 
-## Testing
-Run from the project folder:
+## Unit tests
+Run from the project folder (on Mac you may need `python3`):
 ```bash
 python -m unittest discover tests -v
 ```
@@ -137,7 +135,9 @@ python -m unittest discover tests -v
 | `tests/test_membership.py` | valid / expired / unknown / missing IDs, best and worst case comparisons, lowercase IDs, empty name rejected |
 | `tests/test_priority_aging.py` | aging formula (0 s, 60 s, 100 s), rounding, no negative waits, new fan cuts ahead, long-waiting regular overtakes, tie rule, the full demo scenario |
 
-### Test data for the demo
+---
+
+## Demo test cases
 | Customer | Ticket type | Membership ID | Expected result |
 |---|---|---|---|
 | Ali | Regular | none | Regular, priority 1 |
