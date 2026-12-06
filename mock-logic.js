@@ -1,11 +1,5 @@
 /* =====================================================================
-   MOCK LOGIC (stand-in until A, B and C finish their parts)
-   Keep these names when you swap in the real code:
-     Member A: class MaxHeap { insert, extractMax, peek, size, toArray, rebuild, higher }
-     Member B: MEMBERSHIP_RECORDS, verifyMembership(id), registerCustomer(...)
-     Member C: AGING_RATE, applyAging(customers, now)
-   The UI only needs one extra thing from A: the optional onStep callback,
-   so it can animate swaps.
+   MOCK LOGIC
    ===================================================================== */
 
 /* ---------- Member B: membership data + Linear Search ---------- */

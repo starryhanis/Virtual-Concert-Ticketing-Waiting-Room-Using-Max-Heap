@@ -1,5 +1,5 @@
 /* =====================================================================
-   UI LOGIC (Member D)
+   UI LOGIC
    Talks to the logic only through the agreed functions in mock-logic.js.
    ===================================================================== */
 
